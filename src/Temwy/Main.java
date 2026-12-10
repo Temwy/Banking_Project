@@ -1,0 +1,68 @@
+package Temwy;
+
+import java.util.Scanner;
+
+public class Main {
+    static Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+
+        double balance = 0;
+        boolean isRunning = true;
+        int choice;
+
+        while (isRunning) {
+            System.out.println("\nBanking Program");
+            System.out.println("1. Show balance");
+            System.out.println("2. Deposit");
+            System.out.println("3. Withdraw");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1 -> showBalance(balance);
+                case 2 -> balance = balance + deposit();
+                case 3 -> balance = balance - withdraw(balance);
+                case 4 -> isRunning = false;
+                default -> System.out.println("Invalid choice");
+            }
+        }
+        System.out.println("Thank you have a nice day");
+    }
+
+    static void showBalance(double balance) {
+        System.out.printf("\n€%.2f", balance);
+    }
+    static double deposit(){
+        double amount;
+        System.out.print("Enter amount to deposit: ");
+        amount = scanner.nextDouble();
+
+        if (amount < 0){
+            System.out.println("Amount can't be negative");
+            return 0;
+        }
+        else{
+            return amount;
+        }
+    }
+    static double withdraw(double balance){
+        double amount;
+        System.out.print("Enter amount to withdraw: ");
+        amount = scanner.nextDouble();
+
+        if (amount > balance) {
+            System.out.print("Insufficient founds");
+            return 0;
+        } else if (amount < 0) {
+                System.out.print("Amount can't be negative");
+                return 0;
+        } else{
+            return amount;
+        }
+    }
+
+}
